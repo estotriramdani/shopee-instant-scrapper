@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Pesanan Instant</title>
+  <link rel="stylesheet" href="../../public/styles.css">
+  <style>
+    .ds {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-5) var(--space-7);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .ds__head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .ds__title {
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+    }
+    .ds__meta {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+    .ds__section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .ds__label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      color: var(--text-muted);
+    }
+    .ds__swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: var(--space-3);
+    }
+    .ds__swatch {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .ds__chip {
+      height: 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ds__chip-meta {
+      padding: var(--space-2) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+    .ds__chip-meta code {
+      font-family: var(--font-mono);
+      color: var(--text);
+    }
+    .ds__type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+    }
+    .ds__type-sample {
+      flex: 1;
+    }
+    .ds__token {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .ds__spacing {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .ds__spacing-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+    .ds__bar {
+      height: 12px;
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+    }
+    .ds__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .ds__boxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .ds__box {
+      width: 104px;
+      height: 56px;
+      border: 1px solid var(--border-control);
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+    .ds__note {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      max-width: 68ch;
+    }
+    .ds__toast {
+      position: static;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      max-width: none;
+      margin-bottom: var(--space-4);
+    }
+    .ds__notice {
+      position: static;
+      animation: none;
+      width: auto;
+      max-width: 380px;
+    }
+  </style>
+</head>
+<body>
+  <main class="ds">
+    <header class="ds__head">
+      <h1 class="ds__title">Design system · Pesanan Instant</h1>
+      <p class="ds__meta">Register: product. Values below read live tokens from public/styles.css via var().</p>
+    </header>
+
+    <section class="ds__section">
+      <p class="ds__label">Color roles</p>
+      <div class="ds__swatches">
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--bg)"></div><div class="ds__chip-meta"><code>--bg</code><span>Page background</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--surface)"></div><div class="ds__chip-meta"><code>--surface</code><span>Panels, header, inputs</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--surface-muted)"></div><div class="ds__chip-meta"><code>--surface-muted</code><span>Head, chips, skeleton</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--surface-hover)"></div><div class="ds__chip-meta"><code>--surface-hover</code><span>Row and filter hover</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--surface-done)"></div><div class="ds__chip-meta"><code>--surface-done</code><span>Processed row tint</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--border)"></div><div class="ds__chip-meta"><code>--border</code><span>Panel edge, row divider</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--border-control)"></div><div class="ds__chip-meta"><code>--border-control</code><span>Control boundary</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--text)"></div><div class="ds__chip-meta"><code>--text</code><span>Primary text</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--text-muted)"></div><div class="ds__chip-meta"><code>--text-muted</code><span>Metadata, labels</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--accent)"></div><div class="ds__chip-meta"><code>--accent</code><span>Primary action</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--accent-hover)"></div><div class="ds__chip-meta"><code>--accent-hover</code><span>Primary hover</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--accent-active)"></div><div class="ds__chip-meta"><code>--accent-active</code><span>Primary active</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--accent-text)"></div><div class="ds__chip-meta"><code>--accent-text</code><span>Text on accent</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--accent-soft)"></div><div class="ds__chip-meta"><code>--accent-soft</code><span>Active count, selection</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--success)"></div><div class="ds__chip-meta"><code>--success</code><span>Processed badge text</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--success-soft)"></div><div class="ds__chip-meta"><code>--success-soft</code><span>Processed badge fill</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--danger)"></div><div class="ds__chip-meta"><code>--danger</code><span>Error border and text</span></div></div>
+        <div class="ds__swatch"><div class="ds__chip" style="background: var(--danger-soft)"></div><div class="ds__chip-meta"><code>--danger-soft</code><span>Error fill</span></div></div>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <p class="ds__label">Typography</p>
+      <div class="ds__type-row"><span class="ds__type-sample" style="font-size: var(--text-lg); font-weight: var(--weight-bold)">Pesanan Instant</span><span class="ds__token">--text-lg · 1.25rem · 650</span></div>
+      <div class="ds__type-row"><span class="ds__type-sample" style="font-size: var(--text-md); font-weight: var(--weight-bold)">Belum ada pesanan</span><span class="ds__token">--text-md · 1rem · 650</span></div>
+      <div class="ds__type-row"><span class="ds__type-sample" style="font-size: var(--text-base)">Telur 1,10 KG Ayam fresh setiap hari Bersih kandang sendiri</span><span class="ds__token">--text-base · 0.875rem · 500</span></div>
+      <div class="ds__type-row"><span class="ds__type-sample" style="font-size: var(--text-sm); font-weight: var(--weight-semibold)">Tandai sudah diproses</span><span class="ds__token">--text-sm · 0.8125rem · 600</span></div>
+      <div class="ds__type-row"><span class="ds__type-sample" style="font-size: var(--text-xs); color: var(--text-muted)">Variasi: 1,10 kilo · x1</span><span class="ds__token">--text-xs · 0.75rem · 400</span></div>
+      <div class="ds__type-row"><span class="ds__type-sample mono" style="font-size: var(--text-base)">26122714V3U098 · Rp21.725</span><span class="ds__token">--font-mono</span></div>
+    </section>
+
+    <section class="ds__section">
+      <p class="ds__label">Spacing scale (4px base)</p>
+      <div class="ds__spacing">
+        <div class="ds__spacing-row"><span class="ds__token">--space-1</span><span class="ds__bar" style="width: var(--space-1)"></span><span>4px</span></div>
+        <div class="ds__spacing-row"><span class="ds__token">--space-2</span><span class="ds__bar" style="width: var(--space-2)"></span><span>8px</span></div>
+        <div class="ds__spacing-row"><span class="ds__token">--space-3</span><span class="ds__bar" style="width: var(--space-3)"></span><span>12px</span></div>
+        <div class="ds__spacing-row"><span class="ds__token">--space-4</span><span class="ds__bar" style="width: var(--space-4)"></span><span>16px</span></div>
+        <div class="ds__spacing-row"><span class="ds__token">--space-5</span><span class="ds__bar" style="width: var(--space-5)"></span><span>24px</span></div>
+        <div class="ds__spacing-row"><span class="ds__token">--space-6</span><span class="ds__bar" style="width: var(--space-6)"></span><span>32px</span></div>
+        <div class="ds__spacing-row"><span class="ds__token">--space-7</span><span class="ds__bar" style="width: var(--space-7)"></span><span>48px</span></div>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <p class="ds__label">Radii and focus ring</p>
+      <div class="ds__boxes">
+        <div class="ds__box" style="border-radius: var(--radius-sm)">--radius-sm 4px</div>
+        <div class="ds__box" style="border-radius: var(--radius-md)">--radius-md 6px</div>
+        <div class="ds__box" style="border-radius: var(--radius-lg)">--radius-lg 8px</div>
+        <div class="ds__box" style="border-radius: 50%; width: 56px">50%</div>
+      </div>
+      <div class="ds__row">
+        <button class="btn btn--secondary" type="button" style="outline: 2px solid var(--focus); outline-offset: 2px">Focus ring sample</button>
+        <span class="ds__token">2px solid var(--focus) · offset 2px</span>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <p class="ds__label">Buttons</p>
+      <div class="ds__row">
+        <button class="btn btn--primary" type="button">Tandai sudah diproses</button>
+        <button class="btn btn--secondary" type="button">Muat ulang</button>
+        <button class="btn btn--ghost" type="button">Batalkan</button>
+        <button class="btn btn--ghost" type="button">Uji suara alarm</button>
+        <button class="btn btn--primary btn--small" type="button">Tandai sudah diproses</button>
+        <button class="btn btn--primary" type="button" disabled>Menyimpan…</button>
+      </div>
+      <p class="ds__note">Primary is reserved for "Tandai sudah diproses". Secondary handles refresh and recovery actions. Ghost handles undo ("Batalkan") and the alarm test button.</p>
+    </section>
+
+    <section class="ds__section">
+      <p class="ds__label">Components</p>
+      <div class="ds__row">
+        <div class="filters">
+          <button class="filter" type="button" aria-pressed="false">Semua <span class="filter__count">6</span></button>
+          <button class="filter" type="button" aria-pressed="true">Belum diproses <span class="filter__count">5</span></button>
+          <button class="filter" type="button" aria-pressed="false">Sudah diproses <span class="filter__count">1</span></button>
+        </div>
+        <div class="search">
+          <label class="search__label" for="dsSearch">Cari pesanan</label>
+          <input class="search__input" id="dsSearch" type="search" placeholder="Pembeli, no. pesanan, resi, produk">
+        </div>
+      </div>
+      <div class="ds__row">
+        <span class="chip">2GUL</span>
+        <span class="chip">Perlu Dikirim</span>
+        <span class="badge badge--done">
+          <svg class="badge__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Sudah diproses
+        </span>
+      </div>
+      <div class="notice" role="status">
+        <p class="notice__text">Gagal memuat data dari server. Pastikan server berjalan, lalu coba lagi.</p>
+        <button class="btn btn--secondary btn--small" type="button">Coba lagi</button>
+      </div>
+      <div class="toast ds__toast">
+        <span class="toast__text">Pesanan 26122714V3U098 ditandai sudah diproses.</span>
+        <button class="toast__action" type="button">Batalkan</button>
+      </div>
+      <div class="new-order-notice ds__notice" role="status">
+        <div class="new-order-notice__head">
+          <p class="new-order-notice__title"><span class="new-order-notice__dot" aria-hidden="true"></span><span>Pesanan baru masuk</span></p>
+          <button class="btn btn--ghost btn--small" type="button">Tutup</button>
+        </div>
+        <ul class="new-order-notice__list">
+          <li class="new-order-notice__item">
+            <div class="new-order-notice__info">
+              <span class="new-order-notice__buyer">pembeli.poll</span>
+              <span class="new-order-notice__sn mono">26122899POLL01</span>
+            </div>
+            <span class="new-order-notice__price">Rp1.000</span>
+          </li>
+        </ul>
+        <div class="new-order-notice__foot">
+          <button class="btn btn--primary btn--small" type="button">Lihat pesanan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds__section">
+      <p class="ds__label">Motion</p>
+      <p class="ds__note">--duration-fast 120ms for hover and row changes, --duration-base 180ms for toast, --ease-out cubic-bezier(0.2, 0.8, 0.2, 1). Hover the buttons and filters above to feel the timing. Reduced motion disables all transitions and the skeleton pulse.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesanan Instant</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__heading">
+        <h1 class="topbar__title">Pesanan Instant</h1>
+        <p class="topbar__meta" id="syncMeta">Memuat data…</p>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="testAlarmBtn" type="button">Uji suara alarm</button>
+        <button class="btn btn--secondary" id="refreshBtn" type="button">Muat ulang</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter status pemrosesan">
+        <button class="filter" type="button" data-filter="all" aria-pressed="false">
+          Semua <span class="filter__count" data-count="all">0</span>
+        </button>
+        <button class="filter" type="button" data-filter="pending" aria-pressed="true">
+          Belum diproses <span class="filter__count" data-count="pending">0</span>
+        </button>
+        <button class="filter" type="button" data-filter="processed" aria-pressed="false">
+          Sudah diproses <span class="filter__count" data-count="processed">0</span>
+        </button>
+      </div>
+      <div class="search">
+        <label class="search__label" for="searchInput">Cari pesanan</label>
+        <input class="search__input" id="searchInput" type="search" placeholder="Pembeli, no. pesanan, resi, produk" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="notice" id="errorNotice" role="alert" hidden>
+      <p class="notice__text" id="errorMessage"></p>
+      <button class="btn btn--secondary btn--small" id="retryBtn" type="button">Coba lagi</button>
+    </div>
+
+    <section class="orders-section" id="ordersSection" aria-label="Daftar pesanan" aria-busy="true">
+      <div class="orders-panel" id="skeletonPanel" aria-hidden="true">
+        <div class="orders__head">
+          <span>Pesanan</span>
+          <span>Produk</span>
+          <span>Pembayaran</span>
+          <span>Status</span>
+          <span>Pengiriman</span>
+          <span>Aksi</span>
+        </div>
+        <div class="skeleton-rows">
+          <div class="skeleton-row">
+            <span class="skeleton-block skeleton-block--wide"></span>
+            <span class="skeleton-block skeleton-block--wide"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+            <span class="skeleton-block skeleton-block--medium"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+          </div>
+          <div class="skeleton-row">
+            <span class="skeleton-block skeleton-block--wide"></span>
+            <span class="skeleton-block skeleton-block--wide"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+            <span class="skeleton-block skeleton-block--medium"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+          </div>
+          <div class="skeleton-row">
+            <span class="skeleton-block skeleton-block--wide"></span>
+            <span class="skeleton-block skeleton-block--wide"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+            <span class="skeleton-block skeleton-block--medium"></span>
+            <span class="skeleton-block skeleton-block--narrow"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="orders-panel" id="ordersPanel" hidden>
+        <div class="orders__head">
+          <span>Pesanan</span>
+          <span>Produk</span>
+          <span>Pembayaran</span>
+          <span>Status</span>
+          <span>Pengiriman</span>
+          <span>Aksi</span>
+        </div>
+        <ul class="orders" id="ordersList"></ul>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <h2 class="empty-state__title" id="emptyTitle"></h2>
+        <p class="empty-state__text" id="emptyText"></p>
+        <button class="btn btn--secondary empty-state__action" id="emptyAction" type="button"></button>
+      </div>
+    </section>
+
+    <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
+
+    <aside class="new-order-notice" id="newOrderNotice" aria-label="Notifikasi pesanan baru" hidden>
+      <div class="new-order-notice__head">
+        <p class="new-order-notice__title">
+          <span class="new-order-notice__dot" aria-hidden="true"></span>
+          <span id="newOrderNoticeTitle">Pesanan baru masuk</span>
+        </p>
+        <button class="btn btn--ghost btn--small" id="newOrderNoticeClose" type="button">Tutup</button>
+      </div>
+      <ul class="new-order-notice__list" id="newOrderNoticeList"></ul>
+      <div class="new-order-notice__foot">
+        <button class="btn btn--primary btn--small" id="newOrderNoticeAction" type="button">Lihat pesanan</button>
+        <button class="btn btn--ghost btn--small" id="newOrderNoticeSound" type="button" hidden>Uji suara alarm</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast__text" id="toastText"></span>
+      <button class="toast__action" id="toastAction" type="button" hidden></button>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
