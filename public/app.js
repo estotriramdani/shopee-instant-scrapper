@@ -9,6 +9,8 @@
     mutationInFlight: false,
   };
 
+  let freshOrderIds = new Set();
+
   const refs = {
     syncMeta: document.getElementById('syncMeta'),
     refreshBtn: document.getElementById('refreshBtn'),
@@ -157,6 +159,7 @@
     );
 
     const metaRow = el('div', { class: 'order__meta' });
+    if (freshOrderIds.has(key)) metaRow.append(el('span', { class: 'badge badge--new' }, 'Baru'));
     if (order.shortCode) metaRow.append(el('span', { class: 'chip' }, order.shortCode));
     const orderUrl = safeExternalUrl(order.orderUrl);
     if (orderUrl) {
@@ -251,6 +254,11 @@
     return parts.filter(Boolean).join(' ').toLowerCase();
   };
 
+  const orderAddedTime = (order) => {
+    const stamp = order.addedAt || order.syncedAt || order.scrapedAt || '';
+    return Date.parse(stamp) || 0;
+  };
+
   const visibleOrders = () => {
     const query = state.query.trim().toLowerCase();
     return state.orders
@@ -265,8 +273,8 @@
         if (Boolean(a.order.processed) !== Boolean(b.order.processed)) {
           return a.order.processed ? 1 : -1;
         }
-        const aTime = Date.parse(a.order.syncedAt || a.order.scrapedAt || '') || 0;
-        const bTime = Date.parse(b.order.syncedAt || b.order.scrapedAt || '') || 0;
+        const aTime = orderAddedTime(a.order);
+        const bTime = orderAddedTime(b.order);
         if (aTime !== bTime) return bTime - aTime;
         return a.index - b.index;
       })
@@ -527,7 +535,7 @@
     }
   };
 
-  const POLL_INTERVAL_MS = 60000;
+  const POLL_INTERVAL_MS = 60000 / 2;
   let pollTimer = null;
   let knownOrderIds = null;
 
@@ -538,9 +546,13 @@
 
   const alarmAudio = new Audio('/pesanan-baru.wav');
   alarmAudio.preload = 'auto';
+  const pendingReminderAudio = new Audio('/segera-siapkan.wav');
+  pendingReminderAudio.preload = 'auto';
 
   const playAlarm = () => {
     try {
+      pendingReminderAudio.pause();
+      pendingReminderAudio.currentTime = 0;
       alarmAudio.pause();
       alarmAudio.currentTime = 0;
       alarmAudio.muted = false;
@@ -552,6 +564,19 @@
     } catch (error) {
       return Promise.resolve(false);
     }
+  };
+
+  const playPendingReminder = () => {
+    try {
+      if (!alarmAudio.paused) return;
+      pendingReminderAudio.pause();
+      pendingReminderAudio.currentTime = 0;
+      pendingReminderAudio.muted = false;
+      const attempt = pendingReminderAudio.play();
+      if (attempt && typeof attempt.catch === 'function') {
+        attempt.catch(() => {});
+      }
+    } catch (error) {}
   };
 
   const testAlarm = () => {
@@ -566,19 +591,23 @@
   };
 
   const unlockAudioOnGesture = () => {
-    alarmAudio.muted = true;
-    const attempt = alarmAudio.play();
-    if (attempt && typeof attempt.then === 'function') {
-      attempt.then(() => {
-        alarmAudio.pause();
-        alarmAudio.currentTime = 0;
-        alarmAudio.muted = false;
-      }).catch(() => {
-        alarmAudio.muted = false;
-      });
-    } else {
-      alarmAudio.muted = false;
-    }
+    const unlock = (audio) => {
+      audio.muted = true;
+      const attempt = audio.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = false;
+        }).catch(() => {
+          audio.muted = false;
+        });
+      } else {
+        audio.muted = false;
+      }
+    };
+    unlock(alarmAudio);
+    unlock(pendingReminderAudio);
   };
 
   document.addEventListener('pointerdown', unlockAudioOnGesture, { once: true });
@@ -598,6 +627,10 @@
     refs.newOrderNotice.hidden = true;
     refs.newOrderNoticeSound.hidden = true;
     document.title = BASE_TITLE;
+    if (freshOrderIds.size) {
+      freshOrderIds = new Set();
+      render();
+    }
   };
 
   const renderNewOrderNotice = () => {
@@ -695,7 +728,9 @@
       state.loaded = true;
       hideError();
 
-      if (changed) render();
+      for (const order of newOrders) freshOrderIds.add(orderKey(order));
+
+      if (changed || newOrders.length) render();
 
       if (newOrders.length) {
         notifyNewOrders(newOrders);
@@ -707,6 +742,14 @@
       schedulePoll(POLL_INTERVAL_MS);
     }
   };
+
+  const PENDING_REMINDER_INTERVAL_MS = 20000;
+
+  setInterval(() => {
+    if (!state.loaded) return;
+    if (!state.orders.some((order) => !order.processed)) return;
+    playPendingReminder();
+  }, PENDING_REMINDER_INTERVAL_MS);
 
   refs.filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -740,6 +783,10 @@
   refs.newOrderNoticeClose.addEventListener('click', hideNewOrderNotice);
   refs.newOrderNoticeAction.addEventListener('click', viewNewOrders);
   refs.newOrderNoticeSound.addEventListener('click', testAlarm);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pollOrders();
+  });
 
   loadOrders();
 })();

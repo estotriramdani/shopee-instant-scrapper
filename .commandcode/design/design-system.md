@@ -68,7 +68,7 @@ Base unit 4px. Steps: `--space-1` 4px, `--space-2` 8px, `--space-3` 12px, `--spa
 
 Filter tabs `.filter`: 40px min-height, 14px medium muted text. `aria-pressed="true"` gets bold `--text`, a 2px `--accent` underline, and an `--accent-soft` count chip. The default tab on load is "Belum diproses".
 
-- New-order notice `.new-order-notice`: fixed panel (top-right desktop, top overlay mobile) shown when the 1-minute poll detects new orders. `--surface` fill, 1px `--border-control`, `--radius-lg`, `--shadow-toast`, `--accent` dot, rows separated by `--border`; footer holds primary "Lihat pesanan" and ghost "Uji suara alarm" (revealed only when audio playback is blocked). While visible the document title becomes `(N) Pesanan baru · Pesanan Instant`.
+- New-order notice `.new-order-notice`: fixed panel (top-right desktop, top overlay mobile) shown when the 1-minute poll detects new orders. `--surface` fill, 1px `--border-control`, `--radius-lg`, `--shadow-toast`, `--accent` dot, rows separated by `--border`; footer holds primary "Lihat pesanan" and ghost "Uji suara alarm" (revealed only when audio playback is blocked). While visible the document title becomes `(N) Pesanan baru · Pesanan Instant`. Newly detected rows also carry `.badge--new` (`--accent-soft` fill, `--accent-hover` text, label "Baru") until the notice is dismissed; the order list sorts pending first, then by `addedAt` descending so the newest order sits on top even after a full scrape replace.
 
 ## Motion
 

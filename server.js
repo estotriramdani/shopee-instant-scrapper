@@ -4,8 +4,10 @@ const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
-const DATA_DIR = path.join(__dirname, 'data');
-const DATA_FILE = path.join(DATA_DIR, 'orders.json');
+const DATA_FILE = process.env.DATA_FILE
+  ? path.resolve(process.env.DATA_FILE)
+  : path.join(__dirname, 'data', 'orders.json');
+const DATA_DIR = path.dirname(DATA_FILE);
 
 const app = express();
 
@@ -94,6 +96,7 @@ app.post('/api/orders', (req, res) => {
         ...order,
         processed: Boolean(previous.processed),
         processedAt: previous.processedAt || null,
+        addedAt: previous.addedAt || previous.syncedAt || now,
         syncedAt: now,
       };
       replaced.push(key);
@@ -104,6 +107,7 @@ app.post('/api/orders', (req, res) => {
       ...order,
       processed: false,
       processedAt: null,
+      addedAt: now,
       syncedAt: now,
     });
     added.push(key);

@@ -621,6 +621,11 @@ img {
   color: var(--success);
 }
 
+.badge--new {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
 .badge__icon {
   width: 14px;
   height: 14px;
